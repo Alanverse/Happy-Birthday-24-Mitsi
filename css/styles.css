@@ -15,8 +15,9 @@ body {
   min-height: 100vh;
   display: flex;
   justify-content: center;
-  align-items: center;
+  align-items: flex-start;
   overflow-x: hidden;
+  overflow-y: auto;
 }
 
 /* ================================
@@ -25,6 +26,7 @@ body {
 .container {
   width: 100%;
   max-width: 1000px;
+  min-height: 100vh;
   padding: 20px;
   display: flex;
   flex-direction: column;
@@ -47,7 +49,6 @@ body {
   height: auto;
   display: block;
   filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.3));
-  z-index: 1;
 }
 
 /* ================================
@@ -74,74 +75,6 @@ body {
 }
 
 /* ================================
-   TEXT CONTENT
-================================ */
-.text-content {
-  width: 100%;
-  max-width: 500px;
-  margin-top: -20px;
-  padding: 0 20px;
-  position: relative;
-  z-index: 3;
-}
-
-/* ================================
-   BIRTHDAY CONTENT
-================================ */
-.birthday-content {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 25px;
-  margin-top: 35px;
-  padding: 0 15px 20px;
-  width: 100%;
-  box-sizing: border-box;
-}
-
-/* ================================
-   CONGRATULATIONS MESSAGE
-================================ */
-#congrats-message {
-  display: none;
-  font-size: 1.4rem;
-  color: #ffe082;
-  font-weight: 600;
-  max-width: 600px;
-  width: 100%;
-  margin: 0 auto 15px;
-  padding: 0 5px;
-  text-align: center;
-  line-height: 1.6;
-  overflow-wrap: break-word;
-  animation:
-    fadeIn 0.8s ease-out,
-    subtleGlow 2s ease-in-out infinite alternate;
-  text-shadow:
-    0 2px 4px rgba(0, 0, 0, 0.3),
-    0 0 10px rgba(255, 224, 130, 0.3);
-}
-
-/* ================================
-   CELEBRATE MESSAGE
-================================ */
-#celebrate-message {
-  display: none;
-  font-size: 1.5rem;
-  color: #ff4081;
-  font-weight: 700;
-  margin: 10px 0 15px;
-  text-align: center;
-  line-height: 1.6;
-  animation:
-    popIn 0.6s cubic-bezier(0.68, -0.55, 0.27, 1.55),
-    float 3s ease-in-out infinite;
-  text-shadow:
-    0 2px 4px rgba(0, 0, 0, 0.3),
-    0 0 12px rgba(255, 64, 129, 0.4);
-}
-
-/* ================================
    INSTRUCTIONS
 ================================ */
 #blow-instruction {
@@ -149,42 +82,29 @@ body {
 }
 
 .birthday-instructions {
+  display: block;
   margin-top: 35px;
   padding: 0 15px 30px;
   text-align: center;
 }
 
+.birthday-instructions.hide {
+  display: none !important;
+}
+
 .birthday-instructions p {
   color: #b0bec5;
   font-size: 1.1rem;
-  margin-top: 0;
   margin-bottom: 10px;
   line-height: 1.5;
 }
 
 .birthday-instructions h2 {
   color: #ffe082;
-  margin-top: 5px;
-  margin-bottom: 5px;
+  margin: 5px 0;
   font-size: 1.5rem;
   line-height: 1.4;
   text-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
-}
-
-/* ================================
-   GENERAL TEXT
-================================ */
-.container h2 {
-  color: #ffe082;
-  margin: 10px 0 5px;
-  font-size: 1.5rem;
-  text-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
-}
-
-.container p {
-  color: #b0bec5;
-  font-size: 1.1rem;
-  margin-bottom: 8px;
 }
 
 /* ================================
@@ -222,7 +142,6 @@ body {
   margin-top: 10px;
   box-shadow: 0 4px 12px rgba(74, 0, 224, 0.3);
   transition: all 0.3s ease;
-  display: none;
 }
 
 .btn-secondary:hover {
@@ -230,12 +149,105 @@ body {
   box-shadow: 0 6px 16px rgba(74, 0, 224, 0.4);
 }
 
-/* ================================
-   RESET BUTTON
-================================ */
 #reset-btn {
   display: none;
-  margin-top: 10px;
+  margin: 15px auto;
+}
+
+/* ================================
+   GREETING CARD
+================================ */
+.greeting-card {
+  display: none;
+  position: relative;
+  width: 100%;
+  max-width: 600px;
+  margin: 30px auto;
+  padding: 20px 15px;
+  opacity: 0;
+  transform: none;
+  pointer-events: none;
+  filter: none;
+  z-index: 1;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 224, 130, 0.2);
+  border-radius: 20px;
+}
+
+.greeting-card.show {
+  display: block;
+  opacity: 1;
+  pointer-events: auto;
+  animation: fadeIn 0.8s ease-out;
+}
+
+/* ================================
+   CONFETTI
+================================ */
+#lottie-confetti {
+  width: 100%;
+  max-width: 320px;
+  height: 160px;
+  margin: 0 auto;
+  overflow: hidden;
+}
+
+/* ================================
+   BIRTHDAY CONTENT
+================================ */
+.birthday-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+  width: 100%;
+  margin: 15px auto;
+  padding: 10px;
+}
+
+/* ================================
+   PERSONAL MESSAGE
+================================ */
+#congrats-message {
+  display: none;
+  position: relative;
+  width: 100%;
+  max-width: 600px;
+  margin: 20px auto;
+  padding: 15px;
+  color: #ffe082;
+  font-size: 2rem;
+  font-weight: 600;
+  line-height: 1.7;
+  text-align: center;
+  overflow-wrap: break-word;
+  animation:
+    fadeIn 0.8s ease-out,
+    subtleGlow 2s ease-in-out infinite alternate;
+  text-shadow:
+    0 2px 4px rgba(0, 0, 0, 0.3),
+    0 0 10px rgba(255, 224, 130, 0.3);
+}
+
+/* ================================
+   CELEBRATION MESSAGE
+================================ */
+#celebrate-message {
+  display: none;
+  position: relative;
+  width: 100%;
+  margin: 10px auto;
+  color: #ff4081;
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.6;
+  text-align: center;
+  animation:
+    popIn 0.6s cubic-bezier(0.68, -0.55, 0.27, 1.55),
+    float 3s ease-in-out infinite;
+  text-shadow:
+    0 2px 4px rgba(0, 0, 0, 0.3),
+    0 0 12px rgba(255, 64, 129, 0.4);
 }
 
 /* ================================
@@ -289,100 +301,6 @@ body {
 }
 
 /* ================================
-   GREETING CARD
-================================ */
-.greeting-card {
-    display: none;
-    position: relative;
-    width: 100%;
-    max-width: 500px;
-    margin: 30px auto;
-    padding: 15px;
-    opacity: 0;
-    transform: none;
-    pointer-events: none;
-    filter: none;
-    z-index: 1;
-}
-
-.greeting-card.show {
-    display: block;
-    opacity: 1;
-    pointer-events: auto;
-    animation: fadeIn 0.8s ease-out;
-}
-
-#lottie-confetti {
-    width: 100%;
-    max-width: 320px;
-    height: 160px;
-    margin: 0 auto;
-    overflow: hidden;
-}
-
-.birthday-content {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 15px;
-    width: 100%;
-    margin: 15px auto;
-    padding: 10px;
-}
-
-#congrats-message {
-    display: none;
-    position: relative;
-    width: 100%;
-    max-width: 600px;
-    margin: 10px auto;
-    padding: 15px;
-    color: #ffe082;
-    font-size: 1.4rem;
-    font-weight: 600;
-    line-height: 1.7;
-    text-align: center;
-    overflow-wrap: break-word;
-    animation: fadeIn 0.8s ease-out;
-}
-
-#celebrate-message {
-    display: none;
-    position: relative;
-    width: 100%;
-    margin: 10px auto;
-    color: #ff4081;
-    font-size: 1.5rem;
-    font-weight: 700;
-    line-height: 1.6;
-    text-align: center;
-}
-
-#reset-btn {
-    display: none;
-    margin: 15px auto;
-}
-
-@media (max-width: 768px) {
-    .greeting-card {
-        max-width: 100%;
-        margin: 20px auto;
-    }
-
-    #congrats-message {
-        font-size: 1.1rem;
-    }
-
-    #celebrate-message {
-        font-size: 1.2rem;
-    }
-
-    #lottie-confetti {
-        height: 130px;
-    }
-}
-
-/* ================================
    TABLETS AND MOBILE
 ================================ */
 @media (max-width: 768px) {
@@ -398,20 +316,6 @@ body {
     margin-top: -10px;
   }
 
-  .text-content {
-    margin-top: -15px;
-    padding: 0 15px;
-  }
-
-  #congrats-message {
-    font-size: 1.3rem;
-  }
-
-  #celebrate-message {
-    font-size: 1.4rem;
-    margin: 8px 0 12px;
-  }
-
   .btn-main {
     padding: 10px 25px;
     font-size: 1rem;
@@ -420,33 +324,27 @@ body {
 
   .container h2 {
     font-size: 1.3rem;
-    margin: 8px 0 4px;
-  }
-
-  .greeting-card {
-    max-width: 320px;
-    top: 65%;
-  }
-
-  .card-front {
-    padding: 1.5rem;
-  }
-
-  .card-3d-text {
-    font-size: 1.1rem;
-  }
-
-  .birthday-content {
-    padding-left: 12px;
-    padding-right: 12px;
-  }
-
-  #congrats-message {
-    font-size: 15px;
   }
 
   .birthday-instructions h2 {
     font-size: 20px;
+  }
+
+  .greeting-card {
+    max-width: 100%;
+    margin: 20px auto;
+  }
+
+  #congrats-message {
+    font-size: 1.5rem;
+  }
+
+  #celebrate-message {
+    font-size: 1.3rem;
+  }
+
+  #lottie-confetti {
+    height: 130px;
   }
 }
 
@@ -454,17 +352,21 @@ body {
    SMALL MOBILE
 ================================ */
 @media (max-width: 600px) {
-  .birthday-content {
-    padding-left: 12px;
-    padding-right: 12px;
+  .container {
+    padding: 15px;
   }
 
   #congrats-message {
-    font-size: 15px;
+    font-size: 1.25rem;
+    padding: 10px;
   }
 
-  .birthday-instructions h2 {
-    font-size: 20px;
+  #celebrate-message {
+    font-size: 1.2rem;
+  }
+
+  .birthday-content {
+    padding: 10px 5px;
   }
 }
 
@@ -477,21 +379,14 @@ body {
     margin: 50px 0 30px;
   }
 
-  .text-content {
-    max-width: 550px;
-  }
-
   #cake-candle-canvas {
     top: -90px;
     width: 120px;
     height: 160px;
-    filter:
-      drop-shadow(0 0 20px rgba(255, 237, 133, 0.8))
-      drop-shadow(0 0 40px rgba(255, 213, 0, 0.6));
   }
 
   #congrats-message {
-    font-size: 1.7rem;
+    font-size: 2rem;
   }
 
   #celebrate-message {
