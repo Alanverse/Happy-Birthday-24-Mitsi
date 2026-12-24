@@ -181,6 +181,11 @@ function showLottieCard() {
 
         if (celebrateMsg) celebrateMsg.style.display = 'block';
         if (blowInstruction) blowInstruction.style.display = 'none';
+        // Ocultar las instrucciones cuando se apague la vela
+const instructions = document.querySelector('.birthday-instructions');
+if (instructions) {
+    instructions.classList.add('hide');
+}
         if (greetingCard) greetingCard.classList.add('show');
 
         showLottieCard();
@@ -200,6 +205,10 @@ function showLottieCard() {
                 recognition.abort();
             }
         }
+        const instructions = document.querySelector('.birthday-instructions');
+if (instructions) {
+    instructions.classList.remove('hide');
+}
 
         flameOn = true;
         blowing = false;
