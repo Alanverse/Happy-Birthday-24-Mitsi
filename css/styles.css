@@ -292,49 +292,94 @@ body {
    GREETING CARD
 ================================ */
 .greeting-card {
-  position: absolute;
-  left: 50%;
-  top: 60%;
-  transform: translate(-50%, -50%);
-  z-index: 15;
-  width: 90%;
-  max-width: 420px;
-  pointer-events: none;
-  opacity: 0;
-  transition:
-    opacity 0.5s ease-out,
-    transform 0.5s cubic-bezier(0.18, 0.89, 0.32, 1.28);
-  perspective: 1200px;
-  filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.3));
+    display: none;
+    position: relative;
+    width: 100%;
+    max-width: 500px;
+    margin: 30px auto;
+    padding: 15px;
+    opacity: 0;
+    transform: none;
+    pointer-events: none;
+    filter: none;
+    z-index: 1;
 }
 
 .greeting-card.show {
-  opacity: 1;
-  pointer-events: auto;
-  transform: translate(-50%, -50%) scale(1);
+    display: block;
+    opacity: 1;
+    pointer-events: auto;
+    animation: fadeIn 0.8s ease-out;
 }
 
-.card-front {
-  background: linear-gradient(135deg, #fff9f0 0%, #fff3e0 100%);
-  border-radius: 18px;
-  padding: 2rem;
-  box-shadow:
-    0 10px 30px rgba(0, 0, 0, 0.2),
-    inset 0 0 10px rgba(255, 255, 255, 0.5);
-  transform-style: preserve-3d;
-  transition: transform 0.8s ease;
+#lottie-confetti {
+    width: 100%;
+    max-width: 320px;
+    height: 160px;
+    margin: 0 auto;
+    overflow: hidden;
 }
 
-.card-3d-text {
-  font-size: 1.3rem;
-  color: #ff6d00;
-  font-weight: 700;
-  text-align: center;
-  margin-bottom: 1rem;
-  text-shadow:
-    1px 1px 0 rgba(0, 0, 0, 0.1),
-    0 0 10px rgba(255, 109, 0, 0.2);
-  transform: translateZ(30px);
+.birthday-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    width: 100%;
+    margin: 15px auto;
+    padding: 10px;
+}
+
+#congrats-message {
+    display: none;
+    position: relative;
+    width: 100%;
+    max-width: 600px;
+    margin: 10px auto;
+    padding: 15px;
+    color: #ffe082;
+    font-size: 1.4rem;
+    font-weight: 600;
+    line-height: 1.7;
+    text-align: center;
+    overflow-wrap: break-word;
+    animation: fadeIn 0.8s ease-out;
+}
+
+#celebrate-message {
+    display: none;
+    position: relative;
+    width: 100%;
+    margin: 10px auto;
+    color: #ff4081;
+    font-size: 1.5rem;
+    font-weight: 700;
+    line-height: 1.6;
+    text-align: center;
+}
+
+#reset-btn {
+    display: none;
+    margin: 15px auto;
+}
+
+@media (max-width: 768px) {
+    .greeting-card {
+        max-width: 100%;
+        margin: 20px auto;
+    }
+
+    #congrats-message {
+        font-size: 1.1rem;
+    }
+
+    #celebrate-message {
+        font-size: 1.2rem;
+    }
+
+    #lottie-confetti {
+        height: 130px;
+    }
 }
 
 /* ================================
