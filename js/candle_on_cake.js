@@ -3,8 +3,8 @@ window.onload = function() {
     const ctx = canvas.getContext('2d');
 
     // تنظیم اندازه canvas به صورت داینامیک
-    canvas.width = 100;
-    canvas.height = 150;
+    canvas.width = 120;
+    canvas.height = 200;
 
     let flameOn = true;
     let blowing = false;
@@ -43,11 +43,11 @@ window.onload = function() {
     ctx.save();
 
     ctx.fillStyle = "#f8bbd0";
-    ctx.fillRect(centerX - 6, 65, 12, 65);
+    ctx.fillRect(centerX - 6, 87, 12, 65);
 
     // Parte superior de la vela
     ctx.beginPath();
-    ctx.ellipse(centerX, 65, 6, 3, 0, 0, Math.PI * 2);
+    ctx.ellipse(centerX, 87, 6, 3, 0, 0, Math.PI * 2);
     ctx.fillStyle = "#e57373";
     ctx.fill();
 
@@ -55,8 +55,8 @@ window.onload = function() {
     ctx.strokeStyle = "#333";
     ctx.lineWidth = 2;
     ctx.beginPath();
-    ctx.moveTo(centerX, 65);
-    ctx.lineTo(centerX, 55);
+    ctx.moveTo(centerX, 87);
+    ctx.lineTo(centerX, 77);
     ctx.stroke();
 
     ctx.restore();
@@ -81,7 +81,7 @@ window.onload = function() {
         ctx.beginPath();
         ctx.ellipse(
             centerX,
-            43,
+            65,
             flameWidth + 5,
             flameHeight + 5,
             0,
@@ -104,7 +104,7 @@ window.onload = function() {
         ctx.beginPath();
         ctx.ellipse(
             centerX,
-            43,
+            65,
             flameWidth,
             flameHeight,
             0,
@@ -127,7 +127,7 @@ window.onload = function() {
         ctx.beginPath();
         ctx.ellipse(
             centerX,
-            47,
+            69,
             flameWidth * 0.5,
             flameHeight * 0.55,
             0,
