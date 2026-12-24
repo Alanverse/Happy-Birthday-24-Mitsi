@@ -42,6 +42,7 @@ body {
   width: 100%;
   max-width: 500px;
   margin: 40px 0 20px;
+  overflow: visible;
 }
 
 #cake-svg-img {
@@ -57,18 +58,23 @@ body {
 #cake-candle-canvas {
   position: absolute;
   left: 50%;
-  top: -85px;
+  top: -110px;
   transform: translateX(-50%);
-  width: 100px;
-  height: 150px;
-  z-index: 2;
+
+  /* Tamaño visual uniforme */
+  width: 120px;
+  height: 200px;
+
+  /* Evita que otros elementos tapen la vela */
+  z-index: 5;
   display: block;
-  overflow: visible;
   background: transparent;
+  border: none;
+  pointer-events: none;
 
   filter:
-    drop-shadow(0 0 15px rgba(255, 237, 133, 0.7))
-    drop-shadow(0 0 30px rgba(255, 213, 0, 0.5));
+    drop-shadow(0 0 12px rgba(255, 237, 133, 0.7))
+    drop-shadow(0 0 25px rgba(255, 213, 0, 0.4));
 
   transition: filter 0.3s ease, opacity 0.3s ease;
 }
@@ -314,10 +320,9 @@ body {
   }
 
   #cake-candle-canvas {
-    top: -50px;
-    width: 80px;
-    height: 120px;
-    margin-top: -10px;
+    top: -110px;
+    width: 120px;
+    height: 200px;
   }
 
   .btn-main {
@@ -384,9 +389,9 @@ body {
   }
 
   #cake-candle-canvas {
-    top: -90px;
+    top: -110px;
     width: 120px;
-    height: 160px;
+    height: 200px;
   }
 
   #congrats-message {
