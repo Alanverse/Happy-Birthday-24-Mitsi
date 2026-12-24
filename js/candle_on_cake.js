@@ -3,8 +3,8 @@ window.onload = function() {
     const ctx = canvas.getContext('2d');
 
     // تنظیم اندازه canvas به صورت داینامیک
-    canvas.width = 50;
-    canvas.height = 100;
+    canvas.width = 100;
+    canvas.height = 150;
 
     let flameOn = true;
     let blowing = false;
@@ -33,77 +33,121 @@ window.onload = function() {
     }
 
     function drawCandle(flame = true, flameShake = 0, smoke = false) {
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-        // Candle body
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    // CENTRO DE LA VELA
+    const centerX = 50;
+
+    // CUERPO DE LA VELA
+    ctx.save();
+
+    ctx.fillStyle = "#f8bbd0";
+    ctx.fillRect(centerX - 6, 65, 12, 65);
+
+    // Parte superior de la vela
+    ctx.beginPath();
+    ctx.ellipse(centerX, 65, 6, 3, 0, 0, Math.PI * 2);
+    ctx.fillStyle = "#e57373";
+    ctx.fill();
+
+    // Mecha
+    ctx.strokeStyle = "#333";
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(centerX, 65);
+    ctx.lineTo(centerX, 55);
+    ctx.stroke();
+
+    ctx.restore();
+
+    // LLAMA
+    if (flame) {
+
+        let flick = 0;
+
+        if (isBlowDetected) {
+            flick = Math.sin(shakeFrame) * 2;
+        }
+
+        const flameHeight = Math.max(1, 19 * flameSize + flick);
+        const flameWidth = Math.max(0.5, 6 * flameSize);
+
+        // BRILLO EXTERIOR
         ctx.save();
-        ctx.fillStyle = "#f8bbd0";
-        ctx.fillRect(18, 38, 8, 40);
 
-        // Candle top ellipse
+        ctx.globalAlpha = 0.4 * flameSize;
+
         ctx.beginPath();
-        ctx.ellipse(22, 38, 4, 2, 0, 0, 2 * Math.PI);
-        ctx.fillStyle = "#e57373";
+        ctx.ellipse(
+            centerX,
+            43,
+            flameWidth + 5,
+            flameHeight + 5,
+            0,
+            0,
+            Math.PI * 2
+        );
+
+        ctx.fillStyle = "#fffde7";
+        ctx.shadowColor = "#fffde7";
+        ctx.shadowBlur = 15;
         ctx.fill();
 
-        // Wick
-        ctx.strokeStyle = "#333";
-        ctx.lineWidth = 1.5;
-        ctx.beginPath();
-        ctx.moveTo(22, 38);
-        ctx.lineTo(22, 28);
-        ctx.stroke();
         ctx.restore();
 
-        // Flame
-        if (flame) {
-            let flick = 0;
-            if (isBlowDetected) {
-                flick = Math.sin(shakeFrame) * 2; // کاهش دامنه لرزش
-            }
+        // LLAMA AMARILLA
+        ctx.save();
 
-            // محاسبه اندازه شعله با محدودیت مقادیر مثبت
-            let flameHeight = Math.max(1, 13 * flameSize + flick);
-            let flameWidth = Math.max(0.5, 4.5 * flameSize);
+        ctx.globalAlpha = 0.9 * flameSize;
 
-            // Outer glow
-            ctx.save();
-            ctx.globalAlpha = 0.4 * flameSize;
-            ctx.beginPath();
-            ctx.ellipse(22, 22, flameWidth + 3, flameHeight + 3, 0, 0, 2 * Math.PI);
-            ctx.fillStyle = "#fffde7";
-            ctx.shadowColor = "#fffde7";
-            ctx.shadowBlur = 10;
-            ctx.fill();
-            ctx.restore();
+        ctx.beginPath();
+        ctx.ellipse(
+            centerX,
+            43,
+            flameWidth,
+            flameHeight,
+            0,
+            0,
+            Math.PI * 2
+        );
 
-            // Yellow core
-            ctx.save();
-            ctx.globalAlpha = 0.8 * flameSize;
-            ctx.beginPath();
-            ctx.ellipse(22, 22, flameWidth, flameHeight, 0, 0, 2 * Math.PI);
-            ctx.fillStyle = "#ffe082";
-            ctx.shadowColor = "#ffd600";
-            ctx.shadowBlur = 5;
-            ctx.fill();
-            ctx.restore();
+        ctx.fillStyle = "#ffe082";
+        ctx.shadowColor = "#ffd600";
+        ctx.shadowBlur = 8;
+        ctx.fill();
 
-            // Orange center
-            ctx.save();
-            ctx.globalAlpha = 0.6 * flameSize;
-            ctx.beginPath();
-            ctx.ellipse(22, 25, Math.max(0.5, flameWidth * 0.5), Math.max(0.5, flameHeight * 0.5), 0, 0, 2 * Math.PI);
-            ctx.fillStyle = "#ff9800";
-            ctx.shadowColor = "#ff9800";
-            ctx.shadowBlur = 2;
-            ctx.fill();
-            ctx.restore();
-        }
+        ctx.restore();
 
-        if(smoke) {
-            drawSmokes();
-        }
+        // CENTRO NARANJA
+        ctx.save();
+
+        ctx.globalAlpha = 0.7 * flameSize;
+
+        ctx.beginPath();
+        ctx.ellipse(
+            centerX,
+            47,
+            flameWidth * 0.5,
+            flameHeight * 0.55,
+            0,
+            0,
+            Math.PI * 2
+        );
+
+        ctx.fillStyle = "#ff9800";
+        ctx.shadowColor = "#ff9800";
+        ctx.shadowBlur = 4;
+        ctx.fill();
+
+        ctx.restore();
     }
+
+    // HUMO
+    if (smoke) {
+        drawSmokes();
+    }
+}
 
     function animate() {
         if (flameOn) {
