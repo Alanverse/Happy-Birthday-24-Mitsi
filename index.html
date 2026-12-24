@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -7,66 +6,38 @@
   <title>Feliz Cumpleaños</title>
   <link rel="stylesheet" href="css/styles.css">
 </head>
-
 <body>
   <div class="container">
-
-    <!-- TORTA Y VELA -->
     <div id="cake-container">
-      <img
-        id="cake-svg-img"
-        src="img/cake.png"
-        alt="Pastel de Cumpleaños"
-      >
-
+      <img id="cake-svg-img" src="img/cake.png" alt="Pastel de Cumpleaños">
       <canvas id="cake-candle-canvas"></canvas>
-    </div>
 
-    <!-- BOTÓN PARA SOPLAR -->
-    <button class="btn-main" id="blow-instruction">
-      ¡Sopla la vela!
-    </button>
+      <div class="greeting-card" id="greeting-card">
+        <div id="lottie-confetti" style="width:320px;max-width:90vw;margin:0 auto;"></div>
 
-    <!-- INSTRUCCIONES INICIALES -->
-    <div class="birthday-instructions">
-      <p>Primero, pide un deseo. Luego di:</p>
-      <h2>¡Feliz cumpleaños para mí! y sopla!</h2>
-    </div>
+        <!-- Mensajes y botón debajo del pastel -->
+        <div style="display: flex; flex-direction: column; align-items: center; gap: 15px; margin-top: 20px;">
+          <div id="congrats-message" style="display: none;">
+            ¡Feliz cumpleaños, Mitsi! ✨ Deseo de corazón que nunca te falten motivos para sonreír. Por ahora va este pequeño detalle con mucho cariño; nos queda pendiente celebrar juntos cuando estés mejor. ¡Te lo mereces!
+          </div>
 
-    <!-- TARJETA DE FELICITACIÓN -->
-    <div class="greeting-card" id="greeting-card">
+          <div id="celebrate-message" style="display: none;">
+            🎉 ¡La vela se apagó! ¡Feliz cumpleaños! 🎉
+            <audio id="birthday-audio" src="audio/birthday.mp3"></audio>
+          </div>
 
-      <div
-        id="lottie-confetti"
-        style="width:320px; max-width:90vw; margin:0 auto;"
-      ></div>
-
-      <div class="birthday-content">
-
-        <!-- MENSAJE PERSONAL -->
-        <div id="congrats-message">
-          ¡Feliz cumpleaños, Mitsi! ✨ Deseo de corazón que nunca te falten motivos para sonreír. Por ahora va este pequeño detalle con mucho cariño; nos queda pendiente celebrar juntos cuando estés mejor. ¡Te lo mereces!
+          <button class="btn btn-secondary" id="reset-btn" style="display: none;">Reiniciar</button>
         </div>
-
-        <!-- MENSAJE AL APAGAR LA VELA -->
-        <div id="celebrate-message">
-          🎉 ¡La vela se apagó! ¡Feliz cumpleaños! 🎉
-          <audio id="birthday-audio" src="audio/birthday.mp3"></audio>
-        </div>
-
-        <!-- BOTÓN REINICIAR -->
-        <button class="btn btn-secondary" id="reset-btn">
-          Reiniciar
-        </button>
-
       </div>
     </div>
 
+    <button class="btn-main" id="blow-instruction">¡Sopla la vela!</button>
+
+    <p style="margin-top: 20px;">Primero, pide un deseo. Luego di:</p>
+    <h2 style="margin-top: 5px;">¡Feliz cumpleaños para mí! y sopla!</h2>
   </div>
 
-  <!-- LIBRERÍAS Y JAVASCRIPT -->
   <script src="https://unpkg.com/lottie-web@5.12.2/build/player/lottie.min.js"></script>
   <script src="js/candle_on_cake.js"></script>
-
 </body>
 </html>
