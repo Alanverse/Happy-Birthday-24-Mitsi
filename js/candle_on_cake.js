@@ -136,23 +136,36 @@ window.onload = function() {
     const resetBtn = document.getElementById('reset-btn');
     const congratsMsg = document.getElementById('congrats-message');
 
-    function showLottieCard() {
-        const container = document.getElementById('lottie-confetti');
-        container.innerHTML = '';
+    
+function showLottieCard() {
+    const container = document.getElementById('lottie-confetti');
 
-        lottie.loadAnimation({
-            container: container,
-            renderer: 'svg',
-            loop: false,
-            autoplay: true,
-            path: 'https://lottie.host/0ea60585-2a84-47f6-931e-f52310af3cea/kz77wRyH4j.json',
-            rendererSettings: { preserveAspectRatio: 'xMidYMid meet' }
-        }).addEventListener('complete', function() {
+    container.innerHTML = '';
+
+    const animation = lottie.loadAnimation({
+        container: container,
+        renderer: 'svg',
+        loop: false,
+        autoplay: true,
+        path: 'https://lottie.host/0ea60585-2a84-47f6-931e-f52310af3cea/kz77wRyH4j.json',
+        rendererSettings: {
+            preserveAspectRatio: 'xMidYMid meet'
+        }
+    });
+
+    animation.addEventListener('complete', function() {
+        congratsMsg.style.display = 'block';
+        resetBtn.style.display = 'inline-block';
+    });
+
+    // Mostrar el mensaje si la animación tarda demasiado
+    setTimeout(function() {
+        if (congratsMsg.style.display !== 'block') {
             congratsMsg.style.display = 'block';
             resetBtn.style.display = 'inline-block';
-        });
-
-    }
+        }
+    }, 6000);
+}
 
     function extinguishCandle() {
         if (!flameOn) return;
