@@ -3,8 +3,8 @@ window.onload = function() {
     const ctx = canvas.getContext('2d');
 
     // تنظیم اندازه canvas به صورت داینامیک
-    canvas.width = 120;
-    canvas.height = 200;
+    canvas.width = 50;
+    canvas.height = 100;
 
     let flameOn = true;
     let blowing = false;
@@ -33,121 +33,77 @@ window.onload = function() {
     }
 
     function drawCandle(flame = true, flameShake = 0, smoke = false) {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
+        // Candle body
+        ctx.save();
+        ctx.fillStyle = "#f8bbd0";
+        ctx.fillRect(18, 38, 8, 40);
 
-    // CENTRO DE LA VELA
-    const centerX = 50;
+        // Candle top ellipse
+        ctx.beginPath();
+        ctx.ellipse(22, 38, 4, 2, 0, 0, 2 * Math.PI);
+        ctx.fillStyle = "#e57373";
+        ctx.fill();
 
-    // CUERPO DE LA VELA
-    ctx.save();
+        // Wick
+        ctx.strokeStyle = "#333";
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(22, 38);
+        ctx.lineTo(22, 28);
+        ctx.stroke();
+        ctx.restore();
 
-    ctx.fillStyle = "#f8bbd0";
-    ctx.fillRect(centerX - 6, 87, 12, 65);
+        // Flame
+        if (flame) {
+            let flick = 0;
+            if (isBlowDetected) {
+                flick = Math.sin(shakeFrame) * 2; // کاهش دامنه لرزش
+            }
 
-    // Parte superior de la vela
-    ctx.beginPath();
-    ctx.ellipse(centerX, 87, 6, 3, 0, 0, Math.PI * 2);
-    ctx.fillStyle = "#e57373";
-    ctx.fill();
+            // محاسبه اندازه شعله با محدودیت مقادیر مثبت
+            let flameHeight = Math.max(1, 13 * flameSize + flick);
+            let flameWidth = Math.max(0.5, 4.5 * flameSize);
 
-    // Mecha
-    ctx.strokeStyle = "#333";
-    ctx.lineWidth = 2;
-    ctx.beginPath();
-    ctx.moveTo(centerX, 87);
-    ctx.lineTo(centerX, 77);
-    ctx.stroke();
+            // Outer glow
+            ctx.save();
+            ctx.globalAlpha = 0.4 * flameSize;
+            ctx.beginPath();
+            ctx.ellipse(22, 22, flameWidth + 3, flameHeight + 3, 0, 0, 2 * Math.PI);
+            ctx.fillStyle = "#fffde7";
+            ctx.shadowColor = "#fffde7";
+            ctx.shadowBlur = 10;
+            ctx.fill();
+            ctx.restore();
 
-    ctx.restore();
+            // Yellow core
+            ctx.save();
+            ctx.globalAlpha = 0.8 * flameSize;
+            ctx.beginPath();
+            ctx.ellipse(22, 22, flameWidth, flameHeight, 0, 0, 2 * Math.PI);
+            ctx.fillStyle = "#ffe082";
+            ctx.shadowColor = "#ffd600";
+            ctx.shadowBlur = 5;
+            ctx.fill();
+            ctx.restore();
 
-    // LLAMA
-    if (flame) {
-
-        let flick = 0;
-
-        if (isBlowDetected) {
-            flick = Math.sin(shakeFrame) * 2;
+            // Orange center
+            ctx.save();
+            ctx.globalAlpha = 0.6 * flameSize;
+            ctx.beginPath();
+            ctx.ellipse(22, 25, Math.max(0.5, flameWidth * 0.5), Math.max(0.5, flameHeight * 0.5), 0, 0, 2 * Math.PI);
+            ctx.fillStyle = "#ff9800";
+            ctx.shadowColor = "#ff9800";
+            ctx.shadowBlur = 2;
+            ctx.fill();
+            ctx.restore();
         }
 
-        const flameHeight = Math.max(1, 19 * flameSize + flick);
-        const flameWidth = Math.max(0.5, 6 * flameSize);
-
-        // BRILLO EXTERIOR
-        ctx.save();
-
-        ctx.globalAlpha = 0.4 * flameSize;
-
-        ctx.beginPath();
-        ctx.ellipse(
-            centerX,
-            65,
-            flameWidth + 5,
-            flameHeight + 5,
-            0,
-            0,
-            Math.PI * 2
-        );
-
-        ctx.fillStyle = "#fffde7";
-        ctx.shadowColor = "#fffde7";
-        ctx.shadowBlur = 15;
-        ctx.fill();
-
-        ctx.restore();
-
-        // LLAMA AMARILLA
-        ctx.save();
-
-        ctx.globalAlpha = 0.9 * flameSize;
-
-        ctx.beginPath();
-        ctx.ellipse(
-            centerX,
-            65,
-            flameWidth,
-            flameHeight,
-            0,
-            0,
-            Math.PI * 2
-        );
-
-        ctx.fillStyle = "#ffe082";
-        ctx.shadowColor = "#ffd600";
-        ctx.shadowBlur = 8;
-        ctx.fill();
-
-        ctx.restore();
-
-        // CENTRO NARANJA
-        ctx.save();
-
-        ctx.globalAlpha = 0.7 * flameSize;
-
-        ctx.beginPath();
-        ctx.ellipse(
-            centerX,
-            69,
-            flameWidth * 0.5,
-            flameHeight * 0.55,
-            0,
-            0,
-            Math.PI * 2
-        );
-
-        ctx.fillStyle = "#ff9800";
-        ctx.shadowColor = "#ff9800";
-        ctx.shadowBlur = 4;
-        ctx.fill();
-
-        ctx.restore();
+        if(smoke) {
+            drawSmokes();
+        }
     }
-
-    // HUMO
-    if (smoke) {
-        drawSmokes();
-    }
-}
 
     function animate() {
         if (flameOn) {
@@ -180,36 +136,23 @@ window.onload = function() {
     const resetBtn = document.getElementById('reset-btn');
     const congratsMsg = document.getElementById('congrats-message');
 
-    
-function showLottieCard() {
-    const container = document.getElementById('lottie-confetti');
+    function showLottieCard() {
+        const container = document.getElementById('lottie-confetti');
+        container.innerHTML = '';
 
-    container.innerHTML = '';
-
-    const animation = lottie.loadAnimation({
-        container: container,
-        renderer: 'svg',
-        loop: false,
-        autoplay: true,
-        path: 'https://lottie.host/0ea60585-2a84-47f6-931e-f52310af3cea/kz77wRyH4j.json',
-        rendererSettings: {
-            preserveAspectRatio: 'xMidYMid meet'
-        }
-    });
-
-    animation.addEventListener('complete', function() {
-        congratsMsg.style.display = 'block';
-        resetBtn.style.display = 'inline-block';
-    });
-
-    // Mostrar el mensaje si la animación tarda demasiado
-    setTimeout(function() {
-        if (congratsMsg.style.display !== 'block') {
+        lottie.loadAnimation({
+            container: container,
+            renderer: 'svg',
+            loop: false,
+            autoplay: true,
+            path: 'https://lottie.host/0ea60585-2a84-47f6-931e-f52310af3cea/kz77wRyH4j.json',
+            rendererSettings: { preserveAspectRatio: 'xMidYMid meet' }
+        }).addEventListener('complete', function() {
             congratsMsg.style.display = 'block';
             resetBtn.style.display = 'inline-block';
-        }
-    }, 6000);
-}
+        });
+
+    }
 
     function extinguishCandle() {
         if (!flameOn) return;
@@ -225,11 +168,6 @@ function showLottieCard() {
 
         if (celebrateMsg) celebrateMsg.style.display = 'block';
         if (blowInstruction) blowInstruction.style.display = 'none';
-        // Ocultar las instrucciones cuando se apague la vela
-const instructions = document.querySelector('.birthday-instructions');
-if (instructions) {
-    instructions.classList.add('hide');
-}
         if (greetingCard) greetingCard.classList.add('show');
 
         showLottieCard();
@@ -249,10 +187,6 @@ if (instructions) {
                 recognition.abort();
             }
         }
-        const instructions = document.querySelector('.birthday-instructions');
-if (instructions) {
-    instructions.classList.remove('hide');
-}
 
         flameOn = true;
         blowing = false;
