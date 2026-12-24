@@ -1,6 +1,9 @@
-/* Reset & Base Styles */
+
+/* ================================
+   RESET & BASE STYLES
+================================ */
 * {
-  margin: 10px 0;
+  margin: 0;
   padding: 0;
   box-sizing: border-box;
 }
@@ -16,7 +19,9 @@ body {
   overflow-x: hidden;
 }
 
-/* Container Styles */
+/* ================================
+   CONTAINER
+================================ */
 .container {
   width: 100%;
   max-width: 1000px;
@@ -27,12 +32,14 @@ body {
   position: relative;
 }
 
-/* Cake Container */
+/* ================================
+   CAKE
+================================ */
 #cake-container {
   position: relative;
   width: 100%;
   max-width: 500px;
-  margin: 40px 0 20px; /* Reduced bottom margin */
+  margin: 40px 0 20px;
 }
 
 #cake-svg-img {
@@ -43,7 +50,9 @@ body {
   z-index: 1;
 }
 
-/* Candle Styles */
+/* ================================
+   CANDLE
+================================ */
 #cake-candle-canvas {
   position: absolute;
   left: 50%;
@@ -53,7 +62,7 @@ body {
   height: 140px;
   z-index: 2;
   background: transparent;
-  filter: 
+  filter:
     drop-shadow(0 0 15px rgba(255, 237, 133, 0.7))
     drop-shadow(0 0 30px rgba(255, 213, 0, 0.5));
   transition: all 0.3s ease;
@@ -64,52 +73,110 @@ body {
   opacity: 0.8;
 }
 
-/* Text Content Container - NEW */
+/* ================================
+   TEXT CONTENT
+================================ */
 .text-content {
   width: 100%;
   max-width: 500px;
-  margin-top: -20px; /* Pull up slightly */
+  margin-top: -20px;
   padding: 0 20px;
   position: relative;
   z-index: 3;
 }
 
-/* Enhanced Text & Messages - MOVED BELOW CAKE */
+/* ================================
+   BIRTHDAY CONTENT
+================================ */
+.birthday-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 25px;
+  margin-top: 35px;
+  padding: 0 15px 20px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* ================================
+   CONGRATULATIONS MESSAGE
+================================ */
 #congrats-message {
+  display: none;
   font-size: 1.4rem;
   color: #ffe082;
   font-weight: 600;
-  margin: 10px 0; /* Reduced margin */
+  max-width: 600px;
+  width: 100%;
+  margin: 0 auto 15px;
+  padding: 0 5px;
   text-align: center;
-  line-height: 1.5;
-  display: block;
-  margin-top: 300px;
-  animation: 
+  line-height: 1.6;
+  overflow-wrap: break-word;
+  animation:
     fadeIn 0.8s ease-out,
     subtleGlow 2s ease-in-out infinite alternate;
-  text-shadow: 
+  text-shadow:
     0 2px 4px rgba(0, 0, 0, 0.3),
     0 0 10px rgba(255, 224, 130, 0.3);
 }
 
+/* ================================
+   CELEBRATE MESSAGE
+================================ */
 #celebrate-message {
+  display: none;
   font-size: 1.5rem;
   color: #ff4081;
   font-weight: 700;
-  margin: 10px 0 15px; /* Reduced margin */
+  margin: 10px 0 15px;
   text-align: center;
-  display: none;
-  animation: 
+  line-height: 1.6;
+  animation:
     popIn 0.6s cubic-bezier(0.68, -0.55, 0.27, 1.55),
     float 3s ease-in-out infinite;
-  text-shadow: 
+  text-shadow:
     0 2px 4px rgba(0, 0, 0, 0.3),
     0 0 12px rgba(255, 64, 129, 0.4);
 }
 
+/* ================================
+   INSTRUCTIONS
+================================ */
+#blow-instruction {
+  margin-top: 30px;
+}
+
+.birthday-instructions {
+  margin-top: 35px;
+  padding: 0 15px 30px;
+  text-align: center;
+}
+
+.birthday-instructions p {
+  color: #b0bec5;
+  font-size: 1.1rem;
+  margin-top: 0;
+  margin-bottom: 10px;
+  line-height: 1.5;
+}
+
+.birthday-instructions h2 {
+  color: #ffe082;
+  margin-top: 5px;
+  margin-bottom: 5px;
+  font-size: 1.5rem;
+  line-height: 1.4;
+  text-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+/* ================================
+   GENERAL TEXT
+================================ */
 .container h2 {
   color: #ffe082;
-  margin: 10px 0 5px; /* Reduced margin */
+  margin: 10px 0 5px;
   font-size: 1.5rem;
   text-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
 }
@@ -117,10 +184,12 @@ body {
 .container p {
   color: #b0bec5;
   font-size: 1.1rem;
-  margin-bottom: 8px; /* Reduced margin */
+  margin-bottom: 8px;
 }
 
-/* Buttons */
+/* ================================
+   BUTTONS
+================================ */
 .btn-main {
   background: linear-gradient(135deg, #ff4081 0%, #ff9100 100%);
   color: white;
@@ -130,7 +199,7 @@ body {
   font-size: 1.1rem;
   font-weight: 600;
   cursor: pointer;
-  margin-top: 15px; /* Reduced margin */
+  margin-top: 15px;
   box-shadow: 0 5px 15px rgba(255, 64, 129, 0.4);
   transition: all 0.3s ease;
   z-index: 10;
@@ -150,7 +219,7 @@ body {
   font-size: 1rem;
   font-weight: 500;
   cursor: pointer;
-  margin-top: 10px; /* Reduced margin */
+  margin-top: 10px;
   box-shadow: 0 4px 12px rgba(74, 0, 224, 0.3);
   transition: all 0.3s ease;
   display: none;
@@ -161,40 +230,78 @@ body {
   box-shadow: 0 6px 16px rgba(74, 0, 224, 0.4);
 }
 
-/* Animations */
+/* ================================
+   RESET BUTTON
+================================ */
+#reset-btn {
+  display: none;
+  margin-top: 10px;
+}
+
+/* ================================
+   ANIMATIONS
+================================ */
 @keyframes fadeIn {
-  from { opacity: 0; transform: translateY(15px); }
-  to { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 @keyframes popIn {
-  0% { transform: scale(0.5); opacity: 0; }
-  70% { transform: scale(1.1); }
-  100% { transform: scale(1); opacity: 1; }
+  0% {
+    transform: scale(0.5);
+    opacity: 0;
+  }
+  70% {
+    transform: scale(1.1);
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
 }
 
 @keyframes subtleGlow {
-  0% { text-shadow: 0 2px 4px rgba(0,0,0,0.3), 0 0 10px rgba(255,224,130,0.3); }
-  100% { text-shadow: 0 2px 6px rgba(0,0,0,0.4), 0 0 15px rgba(255,224,130,0.5); }
+  0% {
+    text-shadow:
+      0 2px 4px rgba(0, 0, 0, 0.3),
+      0 0 10px rgba(255, 224, 130, 0.3);
+  }
+  100% {
+    text-shadow:
+      0 2px 6px rgba(0, 0, 0, 0.4),
+      0 0 15px rgba(255, 224, 130, 0.5);
+  }
 }
 
 @keyframes float {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-5px); }
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
 }
 
-/* Enhanced Greeting Card - POSITION ADJUSTED */
+/* ================================
+   GREETING CARD
+================================ */
 .greeting-card {
   position: absolute;
   left: 50%;
-  top: 60%; /* Adjusted to appear lower */
+  top: 60%;
   transform: translate(-50%, -50%);
   z-index: 15;
   width: 90%;
   max-width: 420px;
   pointer-events: none;
   opacity: 0;
-  transition: 
+  transition:
     opacity 0.5s ease-out,
     transform 0.5s cubic-bezier(0.18, 0.89, 0.32, 1.28);
   perspective: 1200px;
@@ -211,7 +318,7 @@ body {
   background: linear-gradient(135deg, #fff9f0 0%, #fff3e0 100%);
   border-radius: 18px;
   padding: 2rem;
-  box-shadow: 
+  box-shadow:
     0 10px 30px rgba(0, 0, 0, 0.2),
     inset 0 0 10px rgba(255, 255, 255, 0.5);
   transform-style: preserve-3d;
@@ -224,17 +331,19 @@ body {
   font-weight: 700;
   text-align: center;
   margin-bottom: 1rem;
-  text-shadow: 
-    1px 1px 0 rgba(0,0,0,0.1),
-    0 0 10px rgba(255,109,0,0.2);
+  text-shadow:
+    1px 1px 0 rgba(0, 0, 0, 0.1),
+    0 0 10px rgba(255, 109, 0, 0.2);
   transform: translateZ(30px);
 }
 
-/* Responsive Adjustments */
+/* ================================
+   TABLETS AND MOBILE
+================================ */
 @media (max-width: 768px) {
   #cake-container {
     max-width: 90%;
-    margin: 30px 0 15px; /* Reduced bottom margin */
+    margin: 30px 0 15px;
   }
 
   #cake-candle-canvas {
@@ -251,9 +360,6 @@ body {
 
   #congrats-message {
     font-size: 1.3rem;
-    margin: 8px 0;
-    display: block;
-    margin-top: 100px;
   }
 
   #celebrate-message {
@@ -271,26 +377,59 @@ body {
     font-size: 1.3rem;
     margin: 8px 0 4px;
   }
-  
+
   .greeting-card {
     max-width: 320px;
-    top: 65%; /* Adjusted for mobile */
+    top: 65%;
   }
-  
+
   .card-front {
     padding: 1.5rem;
   }
-  
+
   .card-3d-text {
     font-size: 1.1rem;
   }
+
+  .birthday-content {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+  #congrats-message {
+    font-size: 15px;
+  }
+
+  .birthday-instructions h2 {
+    font-size: 20px;
+  }
 }
 
-/* Desktop Enhancements */
+/* ================================
+   SMALL MOBILE
+================================ */
+@media (max-width: 600px) {
+  .birthday-content {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+  #congrats-message {
+    font-size: 15px;
+  }
+
+  .birthday-instructions h2 {
+    font-size: 20px;
+  }
+}
+
+/* ================================
+   DESKTOP
+================================ */
 @media (min-width: 1024px) {
   #cake-container {
     max-width: 550px;
-    margin: 50px 0 30px; /* Reduced bottom margin */
+    margin: 50px 0 30px;
   }
 
   .text-content {
@@ -301,7 +440,7 @@ body {
     top: -90px;
     width: 120px;
     height: 160px;
-    filter: 
+    filter:
       drop-shadow(0 0 20px rgba(255, 237, 133, 0.8))
       drop-shadow(0 0 40px rgba(255, 213, 0, 0.6));
   }
@@ -313,75 +452,4 @@ body {
   #celebrate-message {
     font-size: 1.9rem;
   }
-}
-
-/* Espacio para el mensaje de cumpleaños */
-.birthday-content {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 25px;
-    margin-top: 35px;
-    padding: 0 15px 20px;
-    width: 100%;
-    box-sizing: border-box;
-}
-
-#congrats-message {
-    display: none;
-    max-width: 600px;
-    width: 100%;
-    margin: 0 auto 15px;
-    line-height: 1.6;
-    text-align: center;
-    overflow-wrap: break-word;
-}
-
-#celebrate-message {
-    display: none;
-    text-align: center;
-    line-height: 1.6;
-}
-
-#reset-btn {
-    display: none;
-    margin-top: 10px;
-}
-
-/* Separación de las instrucciones inferiores */
-#blow-instruction {
-    margin-top: 30px;
-}
-
-.birthday-instructions {
-    margin-top: 35px;
-    padding: 0 15px 30px;
-    text-align: center;
-}
-
-.birthday-instructions p {
-    margin-top: 0;
-    margin-bottom: 10px;
-    line-height: 1.5;
-}
-
-.birthday-instructions h2 {
-    margin-top: 5px;
-    line-height: 1.4;
-}
-
-/* Evitar que el contenido se desborde en celulares */
-@media (max-width: 600px) {
-    .birthday-content {
-        padding-left: 12px;
-        padding-right: 12px;
-    }
-
-    #congrats-message {
-        font-size: 15px;
-    }
-
-    .birthday-instructions h2 {
-        font-size: 20px;
-    }
 }
